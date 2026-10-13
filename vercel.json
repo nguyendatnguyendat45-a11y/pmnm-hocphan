@@ -1,0 +1,4 @@
+{
+  "builds": [{ "src": "sodiem.py", "use": "@vercel/python" }],
+  "routes": [{ "src": "/(.*)", "dest": "sodiem.py" }]
+}
