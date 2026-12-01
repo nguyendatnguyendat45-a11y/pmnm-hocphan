@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}Danh mục sách{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+  <h1 class="h3 mb-0">Danh mục sách</h1>
+  <a href="{{ url_for('category_create') }}" class="btn btn-primary">
+    <i class="bi bi-plus-lg"></i> Thêm danh mục
+  </a>
+</div>
+
+<div class="card shadow-sm">
+  <div class="card-body p-0">
+    {% if rows %}
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+          <thead class="table-light">
+            <tr>
+              <th style="width:4rem">#</th>
+              <th>Tên danh mục</th>
+              <th>Mô tả</th>
+              <th class="text-center">Số sách</th>
+              <th class="text-end" style="width:15rem">Thao tác</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for cat, n_books in rows %}
+              <tr>
+                <td>{{ loop.index }}</td>
+                <td class="fw-semibold">{{ cat.name }}</td>
+                <td class="text-muted">{{ cat.description or '—' }}</td>
+                <td class="text-center">
+                  <a href="{{ url_for('book_list', category_id=cat.id) }}" class="badge text-bg-primary text-decoration-none">{{ n_books }}</a>
+                </td>
+                <td class="text-end">
+                  <a href="{{ url_for('book_list', category_id=cat.id) }}" class="btn btn-sm btn-outline-primary" title="Xem sách">
+                    <i class="bi bi-journal-bookmark"></i>
+                  </a>
+                  <a href="{{ url_for('category_edit', category_id=cat.id) }}" class="btn btn-sm btn-outline-secondary" title="Sửa">
+                    <i class="bi bi-pencil"></i>
+                  </a>
+                  <form method="post" action="{{ url_for('category_delete', category_id=cat.id) }}" class="d-inline"
+                        data-name="{{ cat.name }}"
+                        onsubmit="return confirm('Xoá danh mục “' + this.dataset.name + '”?');">
+                    <button type="submit" class="btn btn-sm btn-outline-danger" title="Xoá">
+                      <i class="bi bi-trash"></i>
+                    </button>
+                  </form>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p class="text-muted p-4 mb-0">Chưa có danh mục nào. Hãy bấm “Thêm danh mục”.</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

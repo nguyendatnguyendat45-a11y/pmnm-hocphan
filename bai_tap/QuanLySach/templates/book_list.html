@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% block title %}{{ 'Sách: ' ~ category.name if category else 'Tất cả sách' }}{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+  <div>
+    <h1 class="h3 mb-0">{{ category.name if category else 'Tất cả sách' }}</h1>
+    {% if category and category.description %}
+      <div class="text-muted">{{ category.description }}</div>
+    {% endif %}
+  </div>
+  <a href="{{ url_for('book_create', category_id=category.id) if category else url_for('book_create') }}"
+     class="btn btn-primary"><i class="bi bi-plus-lg"></i> Thêm sách</a>
+</div>
+
+<div class="card shadow-sm mb-3">
+  <div class="card-body">
+    <form method="get" class="row g-2 align-items-center">
+      <div class="col-md-4">
+        <select class="form-select" onchange="location = this.value;" aria-label="Lọc theo danh mục">
+          <option value="{{ url_for('book_list') }}">Tất cả danh mục</option>
+          {% for c in categories %}
+            <option value="{{ url_for('book_list', category_id=c.id) }}"
+                    {% if category and category.id == c.id %}selected{% endif %}>{{ c.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col-md-6">
+        <input type="search" name="q" value="{{ keyword }}" class="form-control"
+               placeholder="Tìm theo tên sách hoặc tác giả">
+      </div>
+      <div class="col-md-2 d-grid">
+        <button type="submit" class="btn btn-outline-primary"><i class="bi bi-search"></i> Tìm</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="card shadow-sm">
+  <div class="card-body p-0">
+    {% if books %}
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+          <thead class="table-light">
+            <tr>
+              <th style="width:4rem">#</th>
+              <th>Tên sách</th>
+              <th>Tác giả</th>
+              <th>Danh mục</th>
+              <th class="text-center">Năm</th>
+              <th class="text-end">Giá</th>
+              <th class="text-center">SL</th>
+              <th class="text-end" style="width:9rem">Thao tác</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for b in books %}
+              <tr>
+                <td>{{ loop.index }}</td>
+                <td class="fw-semibold">{{ b.title }}</td>
+                <td>{{ b.author or '—' }}</td>
+                <td>
+                  <a href="{{ url_for('book_list', category_id=b.category_id) }}" class="badge text-bg-light text-decoration-none border">{{ b.category.name }}</a>
+                </td>
+                <td class="text-center">{{ b.year or '—' }}</td>
+                <td class="text-end">{{ b.price|vnd }}</td>
+                <td class="text-center">
+                  <span class="badge {{ 'text-bg-danger' if b.quantity == 0 else 'text-bg-success' }}">{{ b.quantity }}</span>
+                </td>
+                <td class="text-end">
+                  <a href="{{ url_for('book_edit', book_id=b.id) }}" class="btn btn-sm btn-outline-secondary" title="Sửa">
+                    <i class="bi bi-pencil"></i>
+                  </a>
+                  <form method="post" action="{{ url_for('book_delete', book_id=b.id) }}" class="d-inline"
+                        data-name="{{ b.title }}"
+                        onsubmit="return confirm('Xoá sách “' + this.dataset.name + '”?');">
+                    <button type="submit" class="btn btn-sm btn-outline-danger" title="Xoá">
+                      <i class="bi bi-trash"></i>
+                    </button>
+                  </form>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p class="text-muted p-4 mb-0">
+        {% if keyword %}Không tìm thấy sách nào khớp với “{{ keyword }}”.{% else %}Chưa có sách nào.{% endif %}
+      </p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
