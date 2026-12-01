@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}Trang chủ{% endblock %}
+
+{% block content %}
+  <div class="text-center text-white mb-5">
+    <h1 class="display-5 fw-bold">Chương 5 · Form và xử lý dữ liệu người dùng</h1>
+    <p class="lead opacity-75 mb-0">Chọn một bài tập bên dưới (hoặc trên menu) để bắt đầu.</p>
+  </div>
+
+  <div class="row g-4 justify-content-center">
+    {% for endpoint, title, desc, icon in bai_tap %}
+      <div class="col-md-6 col-lg-5">
+        <div class="card menu-card shadow h-100">
+          <div class="card-body text-center p-4 d-flex flex-column">
+            <div class="mb-3"><span class="menu-icon"><i class="bi {{ icon }}"></i></span></div>
+            <h2 class="h4 fw-bold">{{ title }}</h2>
+            <p class="text-muted flex-grow-1">{{ desc }}</p>
+            <a href="{{ url_for(endpoint) }}" class="btn btn-app mt-2">
+              Làm bài <i class="bi bi-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+{% endblock %}

@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block title %}Bài 1 · Máy tính cơ bản{% endblock %}
+
+{% block content %}
+<div class="mx-auto" style="max-width: 680px;">
+  <div class="card app-card shadow-lg">
+    <div class="app-head">
+      <i class="bi bi-calculator"></i>
+      <h1 class="h3 mt-2 mb-0">Máy tính cơ bản</h1>
+      <div class="small opacity-75">Cộng · Trừ · Nhân · Chia</div>
+    </div>
+
+    <div class="card-body p-4">
+      <form method="post" action="" novalidate>
+        <div class="row g-3">
+          <div class="col-md-5">
+            <div class="form-floating">
+              <input type="text" id="a" name="a" value="{{ values.a }}" placeholder="a"
+                     class="form-control {% if errors.a %}is-invalid{% endif %}">
+              <label for="a">Số thứ nhất (a)</label>
+              {% if errors.a %}<div class="invalid-feedback">Lỗi ô a: {{ errors.a }}</div>{% endif %}
+            </div>
+          </div>
+
+          <div class="col-md-2">
+            <div class="form-floating">
+              <select id="op" name="op"
+                      class="form-select text-center {% if errors.op %}is-invalid{% endif %}">
+                {% for o in ops %}
+                  <option value="{{ o }}" {% if values.op == o %}selected{% endif %}>{{ o }}</option>
+                {% endfor %}
+              </select>
+              <label for="op">Phép toán</label>
+              {% if errors.op %}<div class="invalid-feedback">{{ errors.op }}</div>{% endif %}
+            </div>
+          </div>
+
+          <div class="col-md-5">
+            <div class="form-floating">
+              <input type="text" id="b" name="b" value="{{ values.b }}" placeholder="b"
+                     class="form-control {% if errors.b %}is-invalid{% endif %}">
+              <label for="b">Số thứ hai (b)</label>
+              {% if errors.b %}<div class="invalid-feedback">Lỗi ô b: {{ errors.b }}</div>{% endif %}
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-app w-100 mt-4">
+          <i class="bi bi-play-fill"></i> Tính
+        </button>
+      </form>
+
+      {% if result %}
+        <div class="result-box pass text-center p-4 mt-4" id="result">
+          <div class="small text-uppercase fw-semibold opacity-75">Kết quả</div>
+          <div class="display-6 fw-bold">{{ result }}</div>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

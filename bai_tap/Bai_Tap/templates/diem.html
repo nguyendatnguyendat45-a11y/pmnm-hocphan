@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Bài 2 · Tính điểm học phần{% endblock %}
+
+{% block content %}
+<div class="mx-auto" style="max-width: 520px;">
+  <div class="card app-card shadow-lg">
+    <div class="app-head">
+      <i class="bi bi-mortarboard"></i>
+      <h1 class="h3 mt-2 mb-0">Tính điểm học phần</h1>
+      <div class="small opacity-75">
+        Điểm tổng =
+        {% for name, label, weight in fields %}{{ label }} {{ (weight * 100)|int }}%{% if not loop.last %} + {% endif %}{% endfor %}
+      </div>
+    </div>
+
+    <div class="card-body p-4">
+      <form method="post" action="" novalidate>
+        {% for name, label, weight in fields %}
+          <div class="mb-3">
+            <label for="{{ name }}" class="form-label fw-semibold">
+              {{ label }} <span class="text-muted fw-normal">({{ (weight * 100)|int }}%)</span>
+            </label>
+            <input type="text" id="{{ name }}" name="{{ name }}" value="{{ values[name] }}"
+                   placeholder="Từ 0 đến 10"
+                   class="form-control {% if errors[name] %}is-invalid{% endif %}">
+            {% if errors[name] %}
+              <div class="invalid-feedback">Lỗi ô {{ label }}: {{ errors[name] }}</div>
+            {% endif %}
+          </div>
+        {% endfor %}
+
+        <button type="submit" class="btn btn-app w-100 mt-2">
+          <i class="bi bi-calculator"></i> Tính điểm
+        </button>
+      </form>
+
+      {% if result %}
+        <div class="result-box {{ 'fail' if 'F' in result else 'pass' }} text-center p-4 mt-4" id="result">
+          <div class="small text-uppercase fw-semibold opacity-75">Điểm học phần</div>
+          <div class="display-6 fw-bold my-2">{{ result }}</div>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

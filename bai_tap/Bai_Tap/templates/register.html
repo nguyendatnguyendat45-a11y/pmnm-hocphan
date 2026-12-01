@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block title %}Bài 4 · Đăng ký{% endblock %}
+
+{% block content %}
+<div class="mx-auto" style="max-width: 460px;">
+  <div class="card app-card shadow-lg">
+    <div class="app-head">
+      <i class="bi bi-person-plus"></i>
+      <h1 class="h3 mt-2 mb-0">Đăng ký tài khoản</h1>
+      <div class="small opacity-75">Tạo tài khoản mới để đăng nhập</div>
+    </div>
+
+    <div class="card-body p-4">
+      <form method="post" action="{{ url_for('register') }}" novalidate>
+        <div class="mb-3">
+          <label for="username" class="form-label fw-semibold">Tên đăng nhập</label>
+          <input type="text" id="username" name="username" value="{{ values.username }}"
+                 class="form-control {% if errors.username %}is-invalid{% endif %}"
+                 autocomplete="username" autofocus>
+          {% if errors.username %}<div class="invalid-feedback">{{ errors.username }}</div>{% endif %}
+        </div>
+
+        <div class="mb-3">
+          <label for="email" class="form-label fw-semibold">Email</label>
+          <input type="text" id="email" name="email" value="{{ values.email }}"
+                 class="form-control {% if errors.email %}is-invalid{% endif %}"
+                 autocomplete="email">
+          {% if errors.email %}<div class="invalid-feedback">{{ errors.email }}</div>{% endif %}
+        </div>
+
+        {# Không có value cho mật khẩu: sai thì người dùng phải gõ lại #}
+        <div class="mb-3">
+          <label for="password" class="form-label fw-semibold">Mật khẩu</label>
+          <input type="password" id="password" name="password"
+                 class="form-control {% if errors.password %}is-invalid{% endif %}"
+                 autocomplete="new-password">
+          {% if errors.password %}<div class="invalid-feedback">{{ errors.password }}</div>{% endif %}
+        </div>
+
+        <div class="mb-3">
+          <label for="confirm" class="form-label fw-semibold">Nhập lại mật khẩu</label>
+          <input type="password" id="confirm" name="confirm"
+                 class="form-control {% if errors.confirm %}is-invalid{% endif %}"
+                 autocomplete="new-password">
+          {% if errors.confirm %}<div class="invalid-feedback">{{ errors.confirm }}</div>{% endif %}
+        </div>
+
+        <div class="form-check mb-3">
+          <input class="form-check-input {% if errors.agree %}is-invalid{% endif %}"
+                 type="checkbox" id="agree" name="agree"
+                 {% if values.agree %}checked{% endif %}>
+          <label class="form-check-label" for="agree">Tôi đồng ý với điều khoản sử dụng</label>
+          {% if errors.agree %}<div class="invalid-feedback d-block">{{ errors.agree }}</div>{% endif %}
+        </div>
+
+        <button type="submit" class="btn btn-app w-100">
+          <i class="bi bi-person-plus"></i> Đăng ký
+        </button>
+      </form>
+
+      <p class="text-center mt-3 mb-0">
+        Đã có tài khoản? <a href="{{ url_for('login') }}">Đăng nhập</a>
+      </p>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}Bài 4 · Trang cá nhân{% endblock %}
+
+{% block content %}
+<div class="mx-auto" style="max-width: 460px;">
+  <div class="card app-card shadow-lg">
+    <div class="app-head">
+      <i class="bi bi-person-circle"></i>
+      <h1 class="h3 mt-2 mb-0">Trang cá nhân</h1>
+      <div class="small opacity-75">Chỉ xem được khi đã đăng nhập</div>
+    </div>
+
+    <div class="card-body p-4 text-center">
+      <p class="fs-5 mb-4">Xin chào <strong>{{ current_user }}</strong>!</p>
+
+      <form method="post" action="{{ url_for('logout') }}">
+        <button type="submit" class="btn btn-app w-100">
+          <i class="bi bi-box-arrow-right"></i> Đăng xuất
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

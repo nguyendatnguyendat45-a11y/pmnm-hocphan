@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}Bài 3 · Tính chỉ số BMI{% endblock %}
+
+{% block content %}
+<div class="mx-auto" style="max-width: 500px;">
+  <div class="card app-card shadow-lg">
+    <div class="app-head">
+      <i class="bi bi-heart-pulse"></i>
+      <h1 class="h3 mt-2 mb-0">Tính chỉ số BMI</h1>
+      <div class="small opacity-75">Phân loại theo chuẩn người châu Á</div>
+    </div>
+
+    <div class="card-body p-4">
+      <form method="post" action="" novalidate>
+        <div class="mb-3">
+          <label for="cao" class="form-label fw-semibold">Chiều cao (cm)</label>
+          <input type="text" id="cao" name="cao" value="{{ values.cao }}"
+                 placeholder="Ví dụ: 170"
+                 class="form-control {% if errors.cao %}is-invalid{% endif %}">
+          {% if errors.cao %}
+            <div class="invalid-feedback">Lỗi ô chiều cao: {{ errors.cao }}</div>
+          {% endif %}
+        </div>
+
+        <div class="mb-3">
+          <label for="can" class="form-label fw-semibold">Cân nặng (kg)</label>
+          <input type="text" id="can" name="can" value="{{ values.can }}"
+                 placeholder="Ví dụ: 65 hoặc 65,5"
+                 class="form-control {% if errors.can %}is-invalid{% endif %}">
+          {% if errors.can %}
+            <div class="invalid-feedback">Lỗi ô cân nặng: {{ errors.can }}</div>
+          {% endif %}
+        </div>
+
+        <button type="submit" class="btn btn-app w-100 mt-2">
+          <i class="bi bi-calculator"></i> Tính BMI
+        </button>
+      </form>
+
+      {% if result %}
+        <div class="result-box {{ result.color }} text-center p-4 mt-4" id="result">
+          <div class="small text-uppercase fw-semibold opacity-75">Chỉ số BMI</div>
+          <div class="display-3 fw-bold lh-1 my-2">{{ result.bmi }}</div>
+          <div class="fs-4 fw-semibold">{{ result.label }}</div>
+          <hr>
+          <div class="small">
+            Cân nặng nên có: <strong>{{ result.can_min }} – {{ result.can_max }} kg</strong>
+          </div>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}
