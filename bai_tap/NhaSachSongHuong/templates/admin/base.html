@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block layout %}
+{% set ep = request.endpoint or '' %}
+<style>
+.admin-aside{width:230px;flex:none;background:#1e293b;position:sticky;top:0;height:100vh}
+.admin-nav .nav-link{color:#cbd5e1;border-radius:10px;padding:.6rem .9rem;margin-bottom:4px}
+.admin-nav .nav-link:hover{background:rgba(255,255,255,.08);color:#fff}
+.admin-nav .nav-link.active{background:#2563eb;color:#fff;font-weight:600}
+.admin-main h4{font-weight:700}
+.admin-main a:not(.btn):not(.page-link):not(.nav-link){text-decoration:none}
+.admin-main a:not(.btn):not(.page-link):not(.nav-link):hover{text-decoration:underline}
+.admin-main .table thead th{font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;color:#64748b;background:#f8fafc;border-bottom:1px solid #e2e8f0}
+.admin-main .table tbody tr:hover{background:#f8fafc}
+.admin-main .table-hover tbody tr:hover{background:#eef2ff}
+</style>
+<div class="d-flex" style="min-height:100vh">
+<aside class="admin-aside text-white p-3"><div class="fw-bold fs-5">Quản trị</div><div class="small text-secondary mb-4">Nhà sách Sông Hương</div>
+<nav class="nav flex-column admin-nav">
+<a class="nav-link {{ 'active' if ep == 'admin' }}" href="{{ url_for('admin') }}">▣ Tổng quan</a>
+<a class="nav-link {{ 'active' if ep in ('admin_books', 'admin_book_form') }}" href="{{ url_for('admin_books') }}">📚 Sách</a>
+<a class="nav-link {{ 'active' if ep == 'admin_categories' }}" href="{{ url_for('admin_categories') }}">🏷 Danh mục</a>
+<a class="nav-link {{ 'active' if ep in ('admin_orders', 'admin_order') }}" href="{{ url_for('admin_orders') }}">🧾 Đơn hàng {% if pending %}<span class="badge rounded-pill ms-1" style="background:#ea580c">{{ pending }}</span>{% endif %}</a>
+<a class="nav-link text-secondary mt-4" href="{{ url_for('books') }}">← Trang bán hàng</a></nav></aside>
+<main class="admin-main flex-grow-1 p-4" style="min-width:0">{% include '_flash.html' %}{% block content %}{% endblock %}</main></div>
+{% endblock %}

@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="alert alert-success"><h4>✓ Đặt hàng thành công!</h4>Mã đơn <b>#{{ o.id }}</b> · Trạng thái: {{ o.status }}. Cảm ơn {{ o.name }}.</div>
+<div class="card p-3"><p class="mb-1">{{ o.name }} · {{ o.phone }}</p><p class="mb-1">{{ o.address }}</p><p>Thanh toán: {{ o.payment }}</p>
+<table class="table"><tr><th>Sách<th>Đơn giá<th>SL<th>Thành tiền</tr>{% for i in o.items %}<tr><td>{{ i.book.title }}<td>{{ i.unit_price|vnd }}<td>{{ i.qty }}<td>{{ (i.qty * i.unit_price)|vnd }}</tr>{% endfor %}
+<tr><td colspan="3">Phí giao hàng<td>{{ 'Miễn phí' if o.shipping_fee == 0 else o.shipping_fee|vnd }}</tr><tr class="fw-bold"><td colspan="3">Tổng cộng<td>{{ o.total|vnd }}</tr></table></div>
+<a href="{{ url_for('books') }}" class="btn btn-primary mt-3">Tiếp tục mua sách</a>
+{% endblock %}

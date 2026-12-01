@@ -1,0 +1,14 @@
+{% extends 'base.html' %}{% from '_m.html' import field with context %}
+{% block content %}
+<div class="row g-4"><div class="col-md-7"><h4>Thông tin khách hàng</h4>
+<form method="post" novalidate>{{ form.hidden_tag() }}
+{{ field(form.name) }}{{ field(form.phone) }}{{ field(form.email) }}{{ field(form.address) }}{{ field(form.note, rows=2) }}
+<div class="mb-3"><label class="form-label">Thanh toán *</label><br>{% for o in form.payment %}<div class="form-check form-check-inline">{{ o(class_='form-check-input') }} {{ o.label(class_='form-check-label') }}</div>{% endfor %}</div>
+<button class="btn btn-primary">Xác nhận đặt hàng</button> <a href="{{ url_for('cart') }}" class="btn btn-link">← Quay lại giỏ hàng</a></form></div>
+<div class="col-md-5"><div class="card p-3"><h5>Đơn hàng của bạn</h5>
+{% for l in lines %}<div class="d-flex justify-content-between"><span>{{ l.book.title }} × {{ l.qty }}</span><span>{{ l.amount|vnd }}</span></div>{% endfor %}<hr>
+<div class="d-flex justify-content-between"><span>Tạm tính</span><span>{{ sub|vnd }}</span></div>
+<div class="d-flex justify-content-between"><span>Phí giao hàng</span><span>{{ 'Miễn phí' if fee == 0 else fee|vnd }}</span></div>
+<small class="text-muted">Miễn phí khi tạm tính từ 200.000 đ</small><hr>
+<div class="d-flex justify-content-between fw-bold"><span>Tổng thanh toán</span><span style="color:#ea580c">{{ (sub + fee)|vnd }}</span></div></div></div></div>
+{% endblock %}

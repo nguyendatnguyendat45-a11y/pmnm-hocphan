@@ -1,0 +1,24 @@
+{% extends 'admin/base.html' %}{% from '_m.html' import badge with context %}
+{% block content %}
+<h4 class="mb-3">Tổng quan</h4>
+<div class="row g-3 mb-4">
+{% for label, val, icon, color in [('Đầu sách', stats.books, '📚', '#2563eb'), ('Đơn chờ xác nhận', stats.pending, '🧾', '#ea580c'), ('Doanh thu tháng ' ~ month, stats.revenue|vnd, '💰', '#16a34a'), ('Sắp hết hàng', stats.low, '⚠️', '#dc2626')] %}
+<div class="col-6 col-xl-3"><div class="card p-3 h-100" style="border-left:4px solid {{ color }}">
+<div class="d-flex justify-content-between align-items-start"><small class="text-muted">{{ label }}</small><span class="fs-4">{{ icon }}</span></div>
+<div class="fs-2 fw-bold" style="color:{{ color }}">{{ val }}</div></div></div>
+{% endfor %}</div>
+<div class="row g-4">
+<div class="col-lg-7"><div class="card"><div class="d-flex justify-content-between align-items-center p-3 pb-2"><h6 class="mb-0">Đơn hàng mới nhất</h6><a href="{{ url_for('admin_orders') }}" class="small">Xem tất cả →</a></div>
+<table class="table align-middle mb-0"><thead><tr><th>Mã<th>Khách hàng<th>Tổng tiền<th>Trạng thái</tr></thead>
+{% for o in recent %}<tr><td><a href="{{ url_for('admin_order', id=o.id) }}" class="fw-semibold">#{{ o.id }}</a><td>{{ o.name }}<td>{{ o.total|vnd }}<td>{{ badge(o.status) }}</tr>
+{% else %}<tr><td colspan="4" class="text-center text-muted py-4">Chưa có đơn hàng nào</tr>{% endfor %}</table></div></div>
+<div class="col-lg-5">
+<div class="card p-3 mb-4"><h6>Sắp hết hàng (≤ 5)</h6>
+{% for b in low %}<div class="d-flex justify-content-between py-1 border-bottom"><a href="{{ url_for('admin_book_form', id=b.id) }}">{{ b.title }}</a><span class="badge {{ 'bg-danger' if b.stock == 0 else 'bg-warning text-dark' }}">{{ b.stock }}</span></div>{% else %}<small class="text-muted">Không có sách nào sắp hết</small>{% endfor %}
+<a href="{{ url_for('admin_books', stock='low') }}" class="small mt-2">Nhập thêm sách →</a></div>
+<div class="card p-3"><h6>Doanh thu 7 ngày</h6>
+{% if mx <= 1 %}<div class="text-muted small py-3 text-center">Chưa có doanh thu trong 7 ngày qua</div>{% endif %}
+<div class="d-flex align-items-end gap-2" style="height:110px">{% for d, v in series %}<div class="flex-fill rounded-top" title="{{ d.strftime('%d/%m') }}: {{ v|vnd }}" style="height:{{ (v / mx * 100)|round|int if v else 2 }}%;background:{{ '#2563eb' if v else '#cbd5e1' }}"></div>{% endfor %}</div>
+<div class="d-flex gap-2 mt-1">{% for d, v in series %}<small class="flex-fill text-center text-muted" style="font-size:.7rem">{{ d.strftime('%d/%m') }}</small>{% endfor %}</div></div>
+</div></div>
+{% endblock %}

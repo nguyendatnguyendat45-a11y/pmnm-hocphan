@@ -1,0 +1,11 @@
+{% extends 'admin/base.html' %}{% from '_m.html' import badge, pager with context %}
+{% block content %}
+<h4 class="mb-3">Đơn hàng</h4>
+<ul class="nav nav-pills mb-3"><li class="nav-item"><a class="nav-link {{ 'active' if not status }}" href="{{ url_for('admin_orders') }}">Tất cả ({{ all_count }})</a></li>
+{% for s in statuses %}<li class="nav-item"><a class="nav-link {{ 'active' if s == status }}" href="{{ url_for('admin_orders', status=s) }}">{{ s }} ({{ counts.get(s, 0) }})</a></li>{% endfor %}</ul>
+<form class="d-flex gap-2 mb-3"><input type="hidden" name="status" value="{{ status }}"><input name="q" value="{{ q }}" class="form-control" placeholder="Mã đơn, tên khách hàng, số điện thoại..."><button class="btn btn-primary">Tìm</button></form>
+<table class="table table-hover bg-white"><tr><th>Mã<th>Ngày đặt<th>Khách hàng<th>Điện thoại<th>Tổng tiền<th>Trạng thái</tr>
+{% for o in pag.items %}<tr style="cursor:pointer" onclick="location='{{ url_for('admin_order', id=o.id) }}'"><td>#{{ o.id }}<td>{{ o.created_at|dt('%d/%m/%Y') }}<td>{{ o.name }}<td>{{ o.phone }}<td>{{ o.total|vnd }}<td>{{ badge(o.status) }}</tr>
+{% else %}<tr><td colspan="6" class="text-center text-muted">Không có đơn hàng.</tr>{% endfor %}
+<tfoot><tr><td colspan="6" class="fw-semibold">{{ n }} đơn · tổng giá trị {{ total|vnd }}</tr></tfoot></table>{{ pager(pag) }}
+{% endblock %}

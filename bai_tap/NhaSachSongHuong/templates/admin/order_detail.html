@@ -1,0 +1,16 @@
+{% extends 'admin/base.html' %}{% from '_m.html' import badge, csrf with context %}
+{% block content %}
+<nav class="small mb-2"><a href="{{ url_for('admin_orders') }}">Đơn hàng</a> › #{{ o.id }}</nav>
+<h4 class="mb-3">Đơn hàng #{{ o.id }} · {{ o.created_at|dt }}</h4>
+<div class="row g-4"><div class="col-md-8">
+<div class="card p-3 mb-3"><h6>Khách hàng</h6>{{ o.name }} · {{ o.phone }}{% if o.email %} · {{ o.email }}{% endif %}<br>{{ o.address }}<br>Thanh toán: {{ o.payment }}{% if o.note %}<br>Ghi chú: {{ o.note }}{% endif %}</div>
+<table class="table bg-white"><tr><th>Sách<th>Đơn giá<th>SL<th>Thành tiền</tr>
+{% for i in o.items %}<tr><td>{{ i.book.title }}<td>{{ i.unit_price|vnd }}<td>{{ i.qty }}<td>{{ (i.qty * i.unit_price)|vnd }}</tr>{% endfor %}
+<tr><td colspan="3">Phí giao hàng<td>{{ 'Miễn phí' if o.shipping_fee == 0 else o.shipping_fee|vnd }}</tr><tr class="fw-bold"><td colspan="3">Tổng cộng<td>{{ o.total|vnd }}</tr></table>
+<small class="text-muted">Đơn giá là giá tại thời điểm đặt (OrderItem.unit_price)</small></div>
+<div class="col-md-4"><div class="card p-3 mb-3"><h6>Trạng thái</h6><p>{{ badge(o.status) }}</p>
+{% set nxt = flow[o.status]|reject('equalto', 'Đã huỷ')|list %}
+{% if nxt %}<form method="post" action="{{ url_for('admin_order_status', id=o.id) }}" class="d-flex gap-2 mb-2">{{ csrf() }}<select name="status" class="form-select">{% for s in nxt %}<option>{{ s }}</option>{% endfor %}</select><button class="btn btn-primary">Cập nhật</button></form>{% endif %}
+{% if 'Đã huỷ' in flow[o.status] %}<form method="post" action="{{ url_for('admin_order_status', id=o.id) }}" onsubmit="return confirm('Huỷ đơn và hoàn lại tồn kho?')">{{ csrf() }}<input type="hidden" name="status" value="Đã huỷ"><button class="btn btn-outline-danger">Huỷ đơn</button></form>{% endif %}</div>
+<div class="card p-3"><h6>Lịch sử</h6>{% for l in o.logs %}<div class="small">{{ l.at|dt('%d/%m %H:%M') }} · {{ l.note or l.status }}{% if l.note != 'Đặt hàng' %} → <b>{{ l.status }}</b>{% endif %}</div>{% endfor %}</div></div></div>
+{% endblock %}

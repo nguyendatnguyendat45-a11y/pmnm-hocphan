@@ -1,0 +1,18 @@
+{% extends 'admin/base.html' %}{% from '_m.html' import field, cover with context %}
+{% block content %}
+<nav class="small mb-2"><a href="{{ url_for('admin_books') }}">Sách</a> › {{ 'Sửa' if book else 'Thêm' }}</nav>
+<h4 class="mb-3">{{ 'Sửa sách: ' ~ book.title if book else 'Thêm sách' }}</h4>
+<form method="post" enctype="multipart/form-data" novalidate class="row g-4">{{ form.hidden_tag() }}
+<div class="col-md-7">{{ field(form.title) }}{{ field(form.author) }}{{ field(form.publisher) }}{{ field(form.category_id, cls='form-select') }}
+<div class="row"><div class="col">{{ field(form.year) }}</div><div class="col">{{ field(form.price) }}</div><div class="col">{{ field(form.stock) }}</div></div>
+{{ field(form.description, rows=4) }}<button class="btn btn-primary">Lưu</button> <a class="btn btn-link" href="{{ url_for('admin_books') }}">Huỷ</a></div>
+<div class="col-md-5"><label class="form-label">Ảnh bìa</label>
+<div class="mb-2" style="width:180px"><div id="cur">{% if book %}{{ cover(book) }}{% else %}<div class="rounded bg-secondary-subtle d-flex align-items-center justify-content-center text-secondary small" style="aspect-ratio:3/4">Chưa có ảnh bìa</div>{% endif %}</div>
+<img id="preview" class="rounded d-none" style="aspect-ratio:3/4;width:100%;object-fit:cover" alt=""></div>
+<input type="file" id="cover" name="cover" accept="image/png,image/jpeg,image/webp" class="form-control {{ 'is-invalid' if form.cover.errors }}">
+{% for e in form.cover.errors %}<div class="invalid-feedback">{{ e }}</div>{% endfor %}
+<small class="text-muted d-block mb-2">JPG, PNG, WEBP · tối đa 2 MB. Không chọn: giữ ảnh cũ.</small>
+{% if book and book.cover %}<div class="form-check">{{ form.remove_cover(class_='form-check-input') }} {{ form.remove_cover.label(class_='form-check-label') }}</div>{% endif %}</div>
+<script>document.getElementById('cover').onchange=e=>{const f=e.target.files[0];if(!f)return;if(f.size>2*1024*1024){alert('Ảnh quá 2 MB, vui lòng chọn ảnh nhỏ hơn.');e.target.value='';return;}const p=document.getElementById('preview');p.src=URL.createObjectURL(f);p.classList.remove('d-none');document.getElementById('cur').classList.add('d-none');};</script>
+</form>
+{% endblock %}

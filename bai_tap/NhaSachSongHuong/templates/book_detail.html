@@ -1,0 +1,20 @@
+{% extends 'base.html' %}{% from '_m.html' import cover, csrf with context %}
+{% block title %}{{ book.title }}{% endblock %}
+{% block content %}
+<nav class="small mb-3"><a href="{{ url_for('books') }}">Sách</a> › <a href="{{ url_for('books', category=book.category_id) }}">{{ book.category.name }}</a> › {{ book.title }}</nav>
+<div class="row"><div class="col-md-4"><div class="card">{{ cover(book) }}</div></div><div class="col-md-8">
+<h2>{{ book.title }}</h2>
+<p class="text-muted">Tác giả: {{ book.author }}{% if book.publisher %} · {{ book.publisher }}{% endif %}{% if book.year %}, {{ book.year }}{% endif %}</p>
+<h3 style="color:#ea580c">{{ book.price|vnd }}</h3><p>Danh mục: {{ book.category.name }}</p>
+<p>{% if book.stock > 0 %}<span class="text-success">● Còn {{ book.stock }} cuốn</span>{% else %}<span class="text-danger">● Hết hàng</span>{% endif %}</p>
+<p>{{ book.description }}</p>
+{% if maxq > 0 %}<form method="post" action="{{ url_for('cart_add', id=book.id) }}" class="d-flex align-items-center gap-2">{{ csrf() }}<input type="hidden" name="next" value="{{ url_for('book_detail', id=book.id) }}">
+<button type="button" id="minus" class="btn btn-outline-secondary">−</button>
+<input id="qty" name="qty" type="number" value="1" min="1" max="{{ maxq }}" class="form-control text-center" style="width:80px">
+<button type="button" id="plus" class="btn btn-outline-secondary">+</button>
+<small class="text-muted">tối đa {{ maxq }}{% if have %} (đã có {{ have }} trong giỏ){% endif %}</small>
+<button class="btn btn-primary ms-2">🛒 Thêm vào giỏ hàng</button></form>
+<script>const i=document.getElementById('qty');document.getElementById('minus').onclick=()=>i.value=Math.max(1,+i.value-1);document.getElementById('plus').onclick=()=>i.value=Math.min({{ maxq }},+i.value+1);</script>
+{% elif book.stock > 0 %}<div class="alert alert-info">Bạn đã có tối đa số lượng còn lại trong giỏ hàng.</div>{% endif %}
+</div></div>
+{% endblock %}

@@ -1,0 +1,7 @@
+{% macro csrf() %}<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% endmacro %}
+{% macro cover(b, h=None) %}{% set st = ('height:' ~ h ~ 'px;width:100%') if h else 'aspect-ratio:3/4;width:100%' %}{% if b.cover %}<img src="{{ url_for('static', filename='covers/' ~ b.cover) }}" class="rounded" style="{{ st }};object-fit:cover;display:block" alt="{{ b.title }}">{% else %}<div class="rounded bg-secondary-subtle d-flex align-items-center justify-content-center text-secondary small" style="{{ st }}">Chưa có ảnh bìa</div>{% endif %}{% endmacro %}
+{% macro field(f, cls='form-control') %}<div class="mb-3">{{ f.label(class_='form-label') }}{% if f.flags.required %} *{% endif %}
+{{ f(class_=cls ~ (' is-invalid' if f.errors else ''), **kwargs) }}{% for e in f.errors %}<div class="invalid-feedback">{{ e }}</div>{% endfor %}</div>{% endmacro %}
+{% macro badge(s) %}<span class="badge bg-{{ status_class[s] }}">{{ s }}</span>{% endmacro %}
+{% macro pager(pag) %}{% if pag.pages > 1 %}<nav><ul class="pagination">{% for p in range(1, pag.pages + 1) %}
+<li class="page-item {{ 'active' if p == pag.page }}"><a class="page-link" href="{{ url_for(request.endpoint, **dict(request.view_args or {}, **dict(request.args.items(), page=p))) }}">{{ p }}</a></li>{% endfor %}</ul></nav>{% endif %}{% endmacro %}
