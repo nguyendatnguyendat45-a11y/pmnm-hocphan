@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}Liên hệ{% endblock %}
+
+{% block content %}
+<h1>Liên hệ</h1>
+<p class="lead">Bạn có góp ý hoặc câu hỏi? Hãy liên hệ với MiniBlog qua các cách sau.</p>
+
+<div class="row g-3 mt-2">
+  <div class="col-md-4">
+    <div class="card h-100 shadow-sm">
+      <div class="card-body">
+        <h5 class="card-title">📧 Email</h5>
+        <p class="card-text">miniblog@example.com</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="card h-100 shadow-sm">
+      <div class="card-body">
+        <h5 class="card-title">📞 Điện thoại</h5>
+        <p class="card-text">0123 456 789</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="card h-100 shadow-sm">
+      <div class="card-body">
+        <h5 class="card-title">📍 Địa chỉ</h5>
+        <p class="card-text">Khoa Công nghệ Thông tin, Trường Đại học Khoa học, Đại học Huế</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<h2 class="h4 mt-5 mb-3">Thông tin liên hệ</h2>
+<div class="table-responsive">
+  <table class="table table-striped table-bordered align-middle">
+    <tbody>
+      {% for nhan, gia_tri in thong_tin %}
+      <tr>
+        <th scope="row" class="w-25 bg-light">{{ nhan }}</th>
+        <td>
+          {% if nhan == "Email" %}
+            <a href="mailto:{{ gia_tri }}">{{ gia_tri }}</a>
+          {% elif nhan == "Điện thoại" %}
+            <a href="tel:{{ gia_tri|replace(' ', '') }}">{{ gia_tri }}</a>
+          {% else %}
+            {{ gia_tri }}
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<a href="{{ url_for('about') }}" class="btn btn-success mt-4">← Về trang giới thiệu</a>
+{% endblock %}

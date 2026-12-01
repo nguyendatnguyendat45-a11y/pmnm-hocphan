@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tính điểm học phần</title>
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+</head>
+<body class="bg-light">
+  <div class="container py-5" style="max-width: 480px;">
+    <div class="card shadow-sm">
+      <div class="card-header bg-primary text-white">
+        <h1 class="h4 mb-0">Tính điểm học phần</h1>
+      </div>
+      <div class="card-body">
+        <form method="post" action="" novalidate>
+          {% for name, label, weight in fields %}
+            <div class="mb-3">
+              <label for="{{ name }}" class="form-label fw-bold">
+                {{ label }} <span class="text-muted fw-normal">({{ (weight * 100)|int }}%)</span>
+              </label>
+              <input type="text" id="{{ name }}" name="{{ name }}" value="{{ values[name] }}"
+                     class="form-control {% if errors[name] %}is-invalid{% endif %}">
+              {% if errors[name] %}
+                <div class="invalid-feedback">Lỗi ô {{ label }}: {{ errors[name] }}</div>
+              {% endif %}
+            </div>
+          {% endfor %}
+
+          <button type="submit" class="btn btn-primary w-100">Tính điểm</button>
+        </form>
+
+        {% if result %}
+          <div class="alert {{ 'alert-danger' if 'F' in result else 'alert-success' }} text-center fs-4 mt-4 mb-0">
+            {{ result }}
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</body>
+</html>

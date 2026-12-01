@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}Trang cá nhân{% endblock %}
+
+{% block content %}
+<div class="mx-auto" style="max-width: 420px;">
+  <div class="card shadow-sm">
+    <div class="card-header bg-primary text-white">
+      <h1 class="h4 mb-0">Trang cá nhân</h1>
+    </div>
+    <div class="card-body">
+      <p class="fs-5">Xin chào <strong>{{ current_user }}</strong>!</p>
+      <p class="text-muted">Trang này chỉ xem được khi đã đăng nhập.</p>
+
+      <form method="post" action="{{ url_for('logout') }}">
+        <button type="submit" class="btn btn-primary w-100">Đăng xuất</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

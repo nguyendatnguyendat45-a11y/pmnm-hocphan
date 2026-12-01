@@ -1,0 +1,9 @@
+<nav class="navbar navbar-expand navbar-light bg-white shadow-sm">
+  <div class="container">
+    <div class="navbar-nav ms-auto">
+      <a class="nav-link {{ is_active('home') }}" href="{{ url_for('home') }}">Trang chủ</a>
+      <a class="nav-link {{ is_active('about') }}" href="{{ url_for('about') }}">Giới thiệu</a>
+      <a class="nav-link {{ is_active('contact') }}" href="{{ url_for('contact') }}">Liên hệ</a>
+    </div>
+  </div>
+</nav>

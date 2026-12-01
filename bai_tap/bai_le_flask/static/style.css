@@ -1,0 +1,38 @@
+/* Footer luôn nằm dưới đáy trang, kể cả khi nội dung ngắn */
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  flex: 1;
+}
+
+/* Thanh menu */
+.navbar {
+  border-bottom: 3px solid #0b3d91;
+}
+
+.navbar .nav-link {
+  padding: .5rem 1rem;
+  color: #333;
+  border-bottom: 2px solid transparent;
+}
+
+.navbar .nav-link:hover {
+  color: #0b3d91;
+  border-bottom-color: rgba(11, 61, 145, .4);
+}
+
+/* Mục menu của trang hiện tại */
+.navbar .nav-link.active {
+  color: #0b3d91;
+  font-weight: 700;
+  border-bottom-color: #0b3d91;
+}
+
+/* Footer */
+footer {
+  border-top: 1px solid #dee2e6;
+}

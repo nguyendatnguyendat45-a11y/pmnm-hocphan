@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}Đăng nhập{% endblock %}
+
+{% block content %}
+<div class="mx-auto" style="max-width: 420px;">
+  <div class="card shadow-sm">
+    <div class="card-header bg-primary text-white">
+      <h1 class="h4 mb-0">Đăng nhập</h1>
+    </div>
+    <div class="card-body">
+      <form method="post" action="{{ url_for('login') }}" novalidate>
+        <div class="mb-3">
+          <label for="username" class="form-label fw-semibold">Tên đăng nhập</label>
+          <input type="text" id="username" name="username" value="{{ values.username }}"
+                 class="form-control" autocomplete="username" autofocus>
+        </div>
+
+        {# Không có value cho mật khẩu: sai thì người dùng phải gõ lại #}
+        <div class="mb-3">
+          <label for="password" class="form-label fw-semibold">Mật khẩu</label>
+          <input type="password" id="password" name="password"
+                 class="form-control" autocomplete="current-password">
+        </div>
+
+        <div class="form-check mb-3">
+          <input class="form-check-input" type="checkbox" id="remember" name="remember"
+                 {% if values.remember %}checked{% endif %}>
+          <label class="form-check-label" for="remember">Ghi nhớ đăng nhập</label>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100">Đăng nhập</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

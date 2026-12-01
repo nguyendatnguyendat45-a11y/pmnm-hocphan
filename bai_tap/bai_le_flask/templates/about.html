@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+
+{% block title %}Giới thiệu{% endblock %}
+
+{% block content %}
+<h1>Giới thiệu</h1>
+<p class="lead">Blog minh hoạ học phần.</p>
+<a href="{{ url_for('hello', name='dat') }}" class="btn btn-success">Xem trang hello</a>
+{% endblock %}
